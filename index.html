@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071219">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2379f4d0'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='29' font-family='sans-serif' font-weight='bold' fill='%2307221c'%3E%E2%82%B1%3C/text%3E%3C/svg%3E">
+    <title>Money Gun vs. Resident Evil</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="lightning" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Money Gun game home">
+          <span class="brand-mark">₱</span>
+          <span><strong>MONEY GUN</strong><small>MONSTER SURVIVAL</small></span>
+        </a>
+        <div class="top-meta">
+          <span class="live-pill"><i></i> ARCADE MODE</span>
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle sound">♫ <span id="sound-state">ON</span></button>
+          <button class="icon-button" id="directory-open" type="button">☷ <span>DIRECTORY</span></button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">AURORA SURVIVAL PROTOCOL <span>•</span> 100 STAGES</p>
+          <h1>Money Gun <em>vs.</em><br>Monster Outbreak</h1>
+          <p class="intro-copy">Pick your bill. Break their shields. Survive the level.</p>
+        </div>
+        <div class="player-card">
+          <span class="avatar">✦</span>
+          <label for="player-name">PLAYER ID</label>
+          <input id="player-name" maxlength="18" value="Survivor" autocomplete="nickname">
+          <span class="save-state" id="save-state">● LOCAL SAVE READY</span>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Game area">
+        <aside class="left-rail">
+          <div class="panel stage-panel">
+            <div class="panel-head"><span>MISSION</span><span class="tiny-icon">⌖</span></div>
+            <div class="level-number"><small>LEVEL</small><strong id="level-number">01</strong><span>/ 100</span></div>
+            <div class="progress-track"><span id="level-progress"></span></div>
+            <p class="mission-name" id="mission-name">The Abandoned Hospital</p>
+            <div class="stat-row"><span>THREATS</span><b id="threat-count">0</b></div>
+            <div class="stat-row"><span>TIME LEFT</span><b class="timer" id="timer">01:00</b></div>
+          </div>
+          <div class="panel wallet-panel">
+            <div class="panel-head"><span>RUN SCORE</span><span class="wallet-icon">₱</span></div>
+            <strong class="wallet-value" id="wallet">₱ 0</strong>
+            <small>FICTIONAL ARCADE POINTS</small>
+            <div class="stat-row"><span>ELIMINATIONS</span><b id="kills">0</b></div>
+            <div class="stat-row"><span>BEST LEVEL</span><b id="best-level">01</b></div>
+          </div>
+          <div class="panel support-panel">
+            <span class="support-icon">✧</span>
+            <div><b>ALLIED SUPPORT</b><p>Clear threats quickly to charge a team assist.</p></div>
+            <div class="support-track"><span id="support-progress"></span></div>
+          </div>
+          <div class="rail-actions">
+            <button class="secondary-button" id="pause-button" type="button">Ⅱ &nbsp; PAUSE</button>
+            <button class="secondary-button" id="save-button" type="button">▣ &nbsp; SAVE RUN</button>
+          </div>
+        </aside>
+
+        <section class="arena panel" id="arena" aria-label="Monster arena">
+          <div class="arena-sky"></div>
+          <div class="arena-header">
+            <div><span class="status-dot"></span><span id="arena-status">OUTBREAK DETECTED</span></div>
+            <button class="arena-menu" id="pause-icon" type="button" aria-label="Pause game">Ⅱ</button>
+          </div>
+          <div class="scene-label"><span>LOCATION</span><b id="scene-name">ABANDONED HOSPITAL</b></div>
+          <div class="horizon"></div>
+          <div class="scene-floor"></div>
+          <div class="enemy-layer" id="enemy-layer"></div>
+          <div class="center-message" id="center-message">
+            <span class="message-kicker">SURVIVOR, ARE YOU READY?</span>
+            <strong id="message-title">Enter the outbreak</strong>
+            <p id="message-copy">Your saved run will resume automatically.</p>
+            <button class="primary-button" id="start-button" type="button">▶ &nbsp; START SURVIVAL</button>
+          </div>
+          <div class="boss-alert" id="boss-alert">DOOM SIGNATURE DETECTED <span>⚠</span></div>
+          <div class="arena-footer">
+            <span><i class="mouse-icon">⌖</i> SELECT A BILL, THEN CLICK A MONSTER</span>
+            <span id="modifier-label">STANDARD THREAT</span>
+          </div>
+          <div class="damage-flash" id="damage-flash"></div>
+        </section>
+
+        <aside class="right-rail">
+          <div class="panel weapon-panel">
+            <div class="panel-head"><span>SELECT AMMO</span><span class="panel-count">12 BILLS</span></div>
+            <p class="weapon-note">Click a denomination, then fire at a target.</p>
+            <div class="bill-grid" id="bill-grid" aria-label="Money gun denominations"></div>
+            <div class="weapon-readout"><span>SELECTED SHOT</span><b id="shot-readout">₱ 10 <small>×1</small></b></div>
+            <button class="fire-button" id="fire-button" type="button">✦ &nbsp; FIRE SELECTED SHOT</button>
+          </div>
+          <div class="panel objective-panel">
+            <div class="panel-head"><span>FIELD INTEL</span><span class="intel-icon">◈</span></div>
+            <div class="intel-row"><span class="intel-symbol shield-symbol">⬡</span><span><b>Shielded enemies</b><small>Need more hits to break</small></span></div>
+            <div class="intel-row"><span class="intel-symbol">⌛</span><span><b>Beat the timer</b><small>Clear every threat in time</small></span></div>
+            <div class="intel-row"><span class="intel-symbol ally-symbol">✧</span><span><b>Team assist</b><small>Charge it with eliminations</small></span></div>
+          </div>
+          <button class="directory-button" id="directory-open-bottom" type="button">☷ &nbsp; OPEN GAME DIRECTORY</button>
+        </aside>
+      </section>
+      <footer class="footer-note"><span>DEMO BUILD <i>•</i> NO REAL-WORLD PURCHASES OR CASH VALUE</span><span>RUN SAVES LOCALLY ON THIS DEVICE</span></footer>
+    </main>
+
+    <dialog id="directory-dialog" class="modal">
+      <div class="modal-head"><div><p class="eyebrow">FIELD DATABASE</p><h2>Game Directory</h2></div><button class="close-button" data-close="directory-dialog" aria-label="Close directory">×</button></div>
+      <div class="tab-row"><button class="tab active" data-tab="environments">Environments <span>102</span></button><button class="tab" data-tab="monsters">Monster roster <span>100</span></button></div>
+      <div class="directory-list" id="directory-list"></div>
+    </dialog>
+
+    <dialog id="pause-dialog" class="modal small-modal">
+      <div class="modal-head"><div><p class="eyebrow">RUN PAUSED</p><h2>Take a breath.</h2></div><button class="close-button" data-close="pause-dialog" aria-label="Close pause dialog">×</button></div>
+      <p>Your progress is saved automatically on this device.</p>
+      <button class="primary-button wide-button" id="resume-button">▶ &nbsp; RESUME RUN</button>
+      <button class="secondary-button wide-button" id="save-resume-button">▣ &nbsp; SAVE & RESUME</button>
+    </dialog>
+
+    <dialog id="name-dialog" class="modal small-modal">
+      <div class="modal-head"><div><p class="eyebrow">NEW SURVIVOR</p><h2>Welcome to the outpost.</h2></div></div>
+      <label class="field-label" for="new-name">PLAYER ID</label>
+      <input class="modal-input" id="new-name" maxlength="18" placeholder="Choose a name" autocomplete="nickname">
+      <button class="primary-button wide-button" id="confirm-name">▶ &nbsp; CONTINUE</button>
+    </dialog>
+
+    <dialog id="gameover-dialog" class="modal small-modal">
+      <div class="gameover-mark">!</div>
+      <p class="eyebrow">DOOM SIGNATURE — CRITICAL</p>
+      <h2>Run terminated.</h2>
+      <p class="gameover-quote">“Happy Avengers: Doomsday. Now showing.”</p>
+      <p id="gameover-details">Your run has been saved. Regroup and try again.</p>
+      <button class="primary-button wide-button" id="retry-button">↻ &nbsp; RETRY LEVEL</button>
+    </dialog>
+
+    <dialog id="victory-dialog" class="modal small-modal">
+      <div class="victory-mark">✦</div>
+      <p class="eyebrow">SURVIVAL PROTOCOL COMPLETE</p>
+      <h2>You're on the list.</h2>
+      <p>100 levels cleared. Your survivor record is saved on this device.</p>
+      <button class="primary-button wide-button" id="finish-button">✦ &nbsp; VIEW SURVIVOR RECORD</button>
+    </dialog>
+
+    <script src="game.js"></script>
+  </body>
+</html>
